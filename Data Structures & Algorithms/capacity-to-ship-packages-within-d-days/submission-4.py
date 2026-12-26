@@ -1,0 +1,43 @@
+class Solution:
+    def shipWithinDays(self, weights: List[int], days: int) -> int:
+        # binary search with possible max weight capacity as the thing we are searching over
+        # have to do a few things:
+            # 1. figure out how to do a quick check of wether a max weight capacity will allows shipment in days days. tbh maxes arent that high its possible we check slowly -- nvm
+            # 2. figure out what lowest and highest possible max weight capacity is
+        weightMax = 0
+        for w in weights:
+            weightMax = max(weightMax, w)
+        # checking helper
+        def works(maxWeight):
+            if maxWeight < weightMax:
+                    return False
+            running_days = 1
+            currentWeight = 0
+            for w in weights:
+                if currentWeight + w > maxWeight:
+                    running_days += 1
+                    currentWeight = w
+                else:
+                    currentWeight += w
+            
+            if running_days>days:
+                return False
+            return True
+
+    
+        # ------ outline ------
+        low = 1
+        # worst case scenario is that we have one day to ship 50,000 500 pound weights. so max is 
+        high = 25000000
+        # yikes
+        while low < high:
+            midpoint = (low + high) // 2
+            if works(midpoint):
+                high = midpoint
+            else:
+                low = midpoint + 1
+        return low
+
+
+
+
